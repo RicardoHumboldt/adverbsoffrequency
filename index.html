@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adverbs of Frequency</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f9ff;
+    --blue: #3B82F6;
+    --blue-dark: #2563EB;
+    --purple: #8B5CF6;
+    --pink: #EC4899;
+    --green: #10B981;
+    --orange: #F59E0B;
+    --red: #EF4444;
+    --teal: #06B6D4;
+    --text: #1e1b4b;
+    --text-light: #6b7280;
+    --shadow: 0 4px 24px rgba(59,130,246,0.12);
+    --shadow-lg: 0 8px 40px rgba(59,130,246,0.18);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #ffffff;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #EEF2FF 0%, #F0FDF4 50%, #FFF7ED 100%);
+    padding: 60px 20px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; top:-60px; left:-60px;
+    width:220px; height:220px;
+    background: radial-gradient(circle, rgba(139,92,246,0.15), transparent 70%);
+    border-radius:50%;
+  }
+  .hero::after {
+    content:'';
+    position:absolute; bottom:-40px; right:-40px;
+    width:180px; height:180px;
+    background: radial-gradient(circle, rgba(236,72,153,0.12), transparent 70%);
+    border-radius:50%;
+  }
+  .hero-badge {
+    display:inline-block;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color:#fff;
+    padding:6px 20px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+    animation: fadeDown 0.6s ease;
+  }
+  .hero h1 {
+    font-family:'Baloo 2', cursive;
+    font-size:clamp(2.4rem, 6vw, 4rem);
+    font-weight:800;
+    line-height:1.1;
+    animation: fadeDown 0.7s ease;
+  }
+  .hero h1 span { color: var(--blue); }
+  .hero p {
+    margin-top:12px;
+    font-size:1.1rem;
+    color: var(--text-light);
+    max-width:520px;
+    margin-inline:auto;
+    animation: fadeDown 0.8s ease;
+  }
+  .floating-emojis {
+    display:flex; justify-content:center; gap:24px;
+    margin-top:28px;
+    font-size:2.2rem;
+    animation: fadeDown 1s ease;
+  }
+  .float-em {
+    display:inline-block;
+    animation: floatBounce 3s ease-in-out infinite;
+  }
+  .float-em:nth-child(2) { animation-delay:.3s; }
+  .float-em:nth-child(3) { animation-delay:.6s; }
+  .float-em:nth-child(4) { animation-delay:.9s; }
+  .float-em:nth-child(5) { animation-delay:1.2s; }
+
+  @keyframes floatBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes popIn {
+    0% { opacity:0; transform:scale(0.7); }
+    80% { transform:scale(1.08); }
+    100% { opacity:1; transform:scale(1); }
+  }
+  @keyframes slideLeft {
+    from { opacity:0; transform:translateX(-30px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+  @keyframes wiggle {
+    0%,100%{ transform:rotate(0deg); }
+    25%{ transform:rotate(-8deg); }
+    75%{ transform:rotate(8deg); }
+  }
+  @keyframes pulse {
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.05); }
+  }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    position:sticky; top:0; z-index:100;
+    background:#fff;
+    border-bottom: 2px solid #EEF2FF;
+    display:flex;
+    overflow-x:auto;
+    scrollbar-width:none;
+    box-shadow: 0 2px 12px rgba(59,130,246,0.08);
+  }
+  .nav-tabs::-webkit-scrollbar { display:none; }
+  .nav-tab {
+    padding:14px 22px;
+    font-weight:700;
+    font-size:.9rem;
+    cursor:pointer;
+    white-space:nowrap;
+    border-bottom:3px solid transparent;
+    transition:all .2s;
+    color: var(--text-light);
+  }
+  .nav-tab:hover { color:var(--blue); background:#F0F7FF; }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--blue); background:#EEF2FF; }
+
+  /* ===== SECTIONS ===== */
+  .section { display:none; padding:40px 20px; max-width:900px; margin:0 auto; }
+  .section.active { display:block; animation:fadeUp .4s ease; }
+
+  .section-title {
+    font-family:'Baloo 2', cursive;
+    font-size:1.8rem;
+    font-weight:800;
+    margin-bottom:8px;
+  }
+  .section-subtitle {
+    color: var(--text-light);
+    margin-bottom:28px;
+    font-size:1rem;
+  }
+
+  /* ===== FREQUENCY BAR ===== */
+  .freq-bar-container {
+    background: #F8F9FF;
+    border-radius:20px;
+    padding:28px;
+    margin-bottom:32px;
+    border: 2px solid #EEF2FF;
+  }
+  .freq-bar-title {
+    font-weight:800;
+    font-size:1rem;
+    margin-bottom:20px;
+    color:var(--text);
+  }
+  .freq-item {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+    cursor:pointer;
+    border-radius:12px;
+    padding:4px 8px;
+    transition:background .2s;
+  }
+  .freq-item:hover { background:#EEF2FF; }
+  .freq-label {
+    font-weight:800;
+    font-size:.95rem;
+    width:110px;
+    flex-shrink:0;
+  }
+  .freq-track {
+    flex:1;
+    background:#E5E7EB;
+    border-radius:999px;
+    height:22px;
+    overflow:hidden;
+  }
+  .freq-fill {
+    height:100%;
+    border-radius:999px;
+    width:0;
+    transition:width 1.2s cubic-bezier(.4,0,.2,1);
+    display:flex;
+    align-items:center;
+    padding-left:10px;
+    font-size:11px;
+    font-weight:700;
+    color:#fff;
+  }
+  .freq-pct {
+    font-size:.85rem;
+    color:var(--text-light);
+    width:40px;
+    text-align:right;
+    font-weight:700;
+  }
+
+  /* ===== CARDS ===== */
+  .cards-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:20px;
+    margin-bottom:32px;
+  }
+  .adv-card {
+    border-radius:20px;
+    padding:22px;
+    border:2px solid;
+    position:relative;
+    overflow:hidden;
+    transition:transform .2s, box-shadow .2s;
+    cursor:default;
+  }
+  .adv-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+  .adv-card::before {
+    content:attr(data-emoji);
+    position:absolute;
+    right:12px; top:8px;
+    font-size:2.4rem;
+    opacity:.25;
+  }
+  .adv-card .tag {
+    display:inline-block;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:3px 10px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  .adv-card h3 {
+    font-family:'Baloo 2', cursive;
+    font-size:1.5rem;
+    font-weight:800;
+    margin-bottom:4px;
+  }
+  .adv-card .pct { font-size:.85rem; font-weight:700; margin-bottom:10px; }
+  .adv-card .examples { font-size:.88rem; line-height:1.6; }
+  .adv-card .examples em { font-style:normal; font-weight:700; }
+
+  /* Colors per adverb */
+  .c-always { background:#EFF6FF; border-color:#93C5FD; }
+  .c-always .tag { background:#DBEAFE; color:var(--blue-dark); }
+  .c-always h3, .c-always .pct { color:var(--blue-dark); }
+
+  .c-usually { background:#F5F3FF; border-color:#C4B5FD; }
+  .c-usually .tag { background:#EDE9FE; color:var(--purple); }
+  .c-usually h3, .c-usually .pct { color:var(--purple); }
+
+  .c-often { background:#FFF7ED; border-color:#FCD34D; }
+  .c-often .tag { background:#FEF3C7; color:#D97706; }
+  .c-often h3, .c-often .pct { color:#D97706; }
+
+  .c-sometimes { background:#F0FDF4; border-color:#6EE7B7; }
+  .c-sometimes .tag { background:#D1FAE5; color:#059669; }
+  .c-sometimes h3, .c-sometimes .pct { color:#059669; }
+
+  .c-rarely { background:#FFF1F2; border-color:#FDA4AF; }
+  .c-rarely .tag { background:#FFE4E6; color:#BE123C; }
+  .c-rarely h3, .c-rarely .pct { color:#BE123C; }
+
+  .c-never { background:#F9FAFB; border-color:#9CA3AF; }
+  .c-never .tag { background:#F3F4F6; color:#374151; }
+  .c-never h3, .c-never .pct { color:#374151; }
+
+  /* ===== RULE BOX ===== */
+  .rule-box {
+    background: linear-gradient(135deg, #EEF2FF, #F0FDF4);
+    border-radius:20px;
+    padding:28px;
+    border:2px solid #C7D2FE;
+    margin-bottom:28px;
+  }
+  .rule-box h3 {
+    font-family:'Baloo 2', cursive;
+    font-size:1.2rem;
+    font-weight:800;
+    margin-bottom:14px;
+    color:var(--blue-dark);
+  }
+  .rule-sentence {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .word-box {
+    padding:8px 16px;
+    border-radius:10px;
+    font-weight:800;
+    font-size:.95rem;
+    border:2px solid;
+    animation:popIn .4s ease both;
+  }
+  .wb-subject { background:#DBEAFE; border-color:#93C5FD; color:var(--blue-dark); }
+  .wb-adverb { background:#EDE9FE; border-color:#C4B5FD; color:var(--purple); animation-delay:.1s; }
+  .wb-verb { background:#D1FAE5; border-color:#6EE7B7; color:#059669; animation-delay:.2s; }
+  .wb-rest { background:#FEF3C7; border-color:#FCD34D; color:#D97706; animation-delay:.3s; }
+  .wb-be { background:#FFE4E6; border-color:#FDA4AF; color:#BE123C; animation-delay:.1s; }
+  .rule-note {
+    font-size:.88rem;
+    color:var(--text-light);
+    margin-top:8px;
+    display:flex;
+    gap:6px;
+    align-items:flex-start;
+  }
+  .rule-note::before { content:"💡"; flex-shrink:0; }
+
+  /* ===== SENTENCE BUILDER ===== */
+  .builder-area {
+    background:#F8F9FF;
+    border-radius:20px;
+    padding:28px;
+    margin-bottom:32px;
+    border:2px solid #EEF2FF;
+  }
+  .word-bank {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .bank-word {
+    padding:8px 18px;
+    border-radius:12px;
+    background:#fff;
+    border:2px solid #C7D2FE;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .2s;
+    user-select:none;
+  }
+  .bank-word:hover { background:#EEF2FF; border-color:var(--blue); transform:translateY(-2px); }
+  .bank-word.used { opacity:.35; pointer-events:none; }
+  .drop-zone {
+    min-height:60px;
+    border:2px dashed #C7D2FE;
+    border-radius:14px;
+    padding:12px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    background:#fff;
+    margin-bottom:14px;
+    transition:border-color .2s;
+  }
+  .drop-zone.has-words { border-color:#6EE7B7; }
+  .placed-word {
+    padding:6px 14px;
+    border-radius:10px;
+    background:#EDE9FE;
+    border:2px solid #C4B5FD;
+    font-weight:700;
+    font-size:.9rem;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .placed-word:hover { background:#FFE4E6; border-color:#FDA4AF; }
+  .builder-actions { display:flex; gap:10px; flex-wrap:wrap; }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    padding:10px 24px;
+    border-radius:12px;
+    border:none;
+    font-family:'Nunito', sans-serif;
+    font-weight:800;
+    font-size:.95rem;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .btn-primary {
+    background:linear-gradient(135deg, var(--blue), var(--purple));
+    color:#fff;
+    box-shadow:0 4px 14px rgba(59,130,246,.3);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(59,130,246,.4); }
+  .btn-outline {
+    background:#fff;
+    border:2px solid #C7D2FE;
+    color:var(--blue-dark);
+  }
+  .btn-outline:hover { background:#EEF2FF; }
+  .btn-green {
+    background:linear-gradient(135deg, #10B981, #059669);
+    color:#fff;
+    box-shadow:0 4px 14px rgba(16,185,129,.25);
+  }
+  .btn-green:hover { transform:translateY(-2px); }
+
+  /* ===== FEEDBACK ===== */
+  .feedback {
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:.95rem;
+    margin-top:12px;
+    display:none;
+    animation:popIn .3s ease;
+  }
+  .feedback.correct { background:#D1FAE5; color:#065F46; border:2px solid #6EE7B7; display:block; }
+  .feedback.wrong { background:#FFE4E6; color:#9B1C1C; border:2px solid #FDA4AF; display:block; }
+
+  /* ===== QUIZ ===== */
+  .quiz-card {
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    border:2px solid #EEF2FF;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+  }
+  .quiz-question {
+    font-size:1.1rem;
+    font-weight:700;
+    margin-bottom:18px;
+    line-height:1.5;
+  }
+  .quiz-question .blank {
+    display:inline-block;
+    border-bottom:3px solid var(--blue);
+    min-width:80px;
+    text-align:center;
+    padding:0 8px;
+  }
+  .options-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .option-btn {
+    padding:12px 16px;
+    border-radius:12px;
+    border:2px solid #E5E7EB;
+    background:#F9FAFB;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:.95rem;
+    cursor:pointer;
+    transition:all .2s;
+    text-align:left;
+  }
+  .option-btn:hover:not(:disabled) { background:#EEF2FF; border-color:var(--blue); transform:translateY(-1px); }
+  .option-btn.correct { background:#D1FAE5; border-color:#10B981; color:#065F46; animation:pulse .4s ease; }
+  .option-btn.wrong { background:#FFE4E6; border-color:#EF4444; color:#9B1C1C; animation:wiggle .4s ease; }
+  .option-btn:disabled { cursor:default; }
+
+  .score-display {
+    background:linear-gradient(135deg, #EEF2FF, #F5F3FF);
+    border-radius:16px;
+    padding:16px 24px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:20px;
+    border:2px solid #C7D2FE;
+  }
+  .score-num {
+    font-family:'Baloo 2', cursive;
+    font-size:2rem;
+    font-weight:800;
+    color:var(--blue-dark);
+    line-height:1;
+  }
+  .score-label { font-size:.85rem; color:var(--text-light); font-weight:600; }
+  .progress-bar {
+    flex:1;
+    height:10px;
+    background:#E5E7EB;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-fill {
+    height:100%;
+    background:linear-gradient(90deg, var(--blue), var(--purple));
+    border-radius:999px;
+    transition:width .5s ease;
+  }
+
+  /* ===== DRAG EXERCISE ===== */
+  .drag-sentence {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+    font-size:1rem;
+    font-weight:600;
+  }
+  .drag-blank {
+    min-width:120px;
+    height:40px;
+    border:2px dashed #C7D2FE;
+    border-radius:10px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 12px;
+    font-weight:800;
+    font-size:.95rem;
+    transition:all .2s;
+    background:#F8F9FF;
+    cursor:pointer;
+  }
+  .drag-blank.filled { background:#EDE9FE; border-color:#C4B5FD; border-style:solid; color:var(--purple); }
+  .drag-blank.correct-fill { background:#D1FAE5; border-color:#10B981; border-style:solid; color:#065F46; }
+  .drag-blank.wrong-fill { background:#FFE4E6; border-color:#EF4444; border-style:solid; color:#9B1C1C; }
+
+  /* ===== REORDER ===== */
+  .reorder-container {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .reorder-word {
+    padding:8px 16px;
+    border-radius:10px;
+    background:#fff;
+    border:2px solid #C7D2FE;
+    font-weight:700;
+    cursor:grab;
+    transition:all .2s;
+    user-select:none;
+  }
+  .reorder-word:hover { background:#EEF2FF; border-color:var(--blue); }
+  .reorder-word.dragging { opacity:.4; }
+  .reorder-word.drag-over { border-color:var(--purple); background:#EDE9FE; }
+
+  /* ===== STORY ===== */
+  .story-box {
+    background:#FFFBEB;
+    border-radius:20px;
+    padding:28px;
+    border:2px solid #FDE68A;
+    margin-bottom:24px;
+    font-size:1rem;
+    line-height:1.9;
+  }
+  .story-highlight {
+    background:#FDE68A;
+    padding:2px 8px;
+    border-radius:6px;
+    font-weight:800;
+    color:#92400E;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .story-highlight:hover { background:#FCA5A5; color:#7F1D1D; }
+
+  /* ===== MATCH ===== */
+  .match-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .match-col { display:flex; flex-direction:column; gap:10px; }
+  .match-item {
+    padding:12px 16px;
+    border-radius:12px;
+    border:2px solid;
+    font-weight:700;
+    font-size:.9rem;
+    cursor:pointer;
+    transition:all .2s;
+    text-align:center;
+  }
+  .match-left { background:#EEF2FF; border-color:#C7D2FE; color:var(--blue-dark); }
+  .match-right { background:#F5F3FF; border-color:#C4B5FD; color:var(--purple); }
+  .match-item.selected { transform:scale(1.04); box-shadow:0 4px 12px rgba(139,92,246,.25); }
+  .match-item.matched { opacity:.5; pointer-events:none; background:#D1FAE5!important; border-color:#10B981!important; color:#065F46!important; }
+  .match-item.wrong-match { animation:wiggle .4s ease; background:#FFE4E6!important; border-color:#EF4444!important; }
+
+  /* ===== TRUE/FALSE ===== */
+  .tf-card {
+    background:#fff;
+    border-radius:16px;
+    padding:22px;
+    border:2px solid #EEF2FF;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+  }
+  .tf-statement { font-weight:700; margin-bottom:14px; font-size:1rem; }
+  .tf-btns { display:flex; gap:10px; }
+  .tf-btn {
+    padding:8px 28px;
+    border-radius:10px;
+    border:none;
+    font-family:'Nunito', sans-serif;
+    font-weight:800;
+    font-size:.9rem;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .tf-true { background:#D1FAE5; color:#065F46; border:2px solid #6EE7B7; }
+  .tf-true:hover { background:#A7F3D0; }
+  .tf-false { background:#FFE4E6; color:#9B1C1C; border:2px solid #FDA4AF; }
+  .tf-false:hover { background:#FECDD3; }
+  .tf-btn.disabled { pointer-events:none; opacity:.6; }
+  .tf-btn.highlight { animation:pulse .5s ease; }
+
+  /* ===== FILL BLANKS ===== */
+  .fill-item {
+    background:#fff;
+    border-radius:16px;
+    padding:20px 24px;
+    border:2px solid #EEF2FF;
+    margin-bottom:14px;
+    font-size:1rem;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    box-shadow:var(--shadow);
+  }
+  .fill-input {
+    border:2px solid #C7D2FE;
+    border-radius:10px;
+    padding:6px 14px;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:.95rem;
+    outline:none;
+    transition:border-color .2s;
+    width:130px;
+    background:#F8F9FF;
+  }
+  .fill-input:focus { border-color:var(--blue); background:#EEF2FF; }
+  .fill-input.correct-input { border-color:#10B981; background:#D1FAE5; color:#065F46; }
+  .fill-input.wrong-input { border-color:#EF4444; background:#FFE4E6; color:#9B1C1C; }
+
+  /* ===== CONFETTI ===== */
+  .confetti-container {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    z-index:9999;
+  }
+  .confetti-piece {
+    position:absolute;
+    width:10px; height:10px;
+    border-radius:2px;
+    animation:confettiFall 2s ease forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform:translateY(-20px) rotate(0deg); opacity:1; }
+    100% { transform:translateY(100vh) rotate(720deg); opacity:0; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:600px) {
+    .options-grid { grid-template-columns:1fr; }
+    .match-grid { grid-template-columns:1fr; }
+    .freq-label { width:90px; font-size:.82rem; }
+  }
+
+  /* ===== TIPS BOX ===== */
+  .tips-box {
+    background:linear-gradient(135deg, #FFF7ED, #FFFBEB);
+    border-radius:16px;
+    padding:20px 24px;
+    border:2px solid #FDE68A;
+    margin-top:24px;
+  }
+  .tips-box h4 { font-size:1rem; font-weight:800; color:#D97706; margin-bottom:10px; }
+  .tip-item {
+    display:flex; gap:10px; align-items:flex-start;
+    margin-bottom:10px;
+    font-size:.9rem;
+  }
+  .tip-item::before { content:"✅"; flex-shrink:0; }
+
+  .example-box {
+    background:#F8F9FF;
+    border-left:4px solid var(--blue);
+    padding:12px 18px;
+    border-radius:0 12px 12px 0;
+    margin:10px 0;
+    font-size:.95rem;
+    font-style:italic;
+  }
+  .example-box strong { font-style:normal; color:var(--purple); }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📚 English Grammar</div>
+  <h1>Adverbs of <span>Frequency</span></h1>
+  <p>Learn how often things happen — with fun examples, games, and interactive exercises!</p>
+  <div class="floating-emojis">
+    <span class="float-em">🌟</span>
+    <span class="float-em">📅</span>
+    <span class="float-em">🎯</span>
+    <span class="float-em">🏆</span>
+    <span class="float-em">✨</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-tabs" id="navTabs">
+  <div class="nav-tab active" data-section="learn" onclick="showSection('learn',this)">📖 Learn</div>
+  <div class="nav-tab" data-section="examples" onclick="showSection('examples',this)">💡 Examples</div>
+  <div class="nav-tab" data-section="rules" onclick="showSection('rules',this)">📐 Rules</div>
+  <div class="nav-tab" data-section="quiz" onclick="showSection('quiz',this)">🎯 Quiz</div>
+  <div class="nav-tab" data-section="fillblanks" onclick="showSection('fillblanks',this)">✏️ Fill Blanks</div>
+  <div class="nav-tab" data-section="reorder" onclick="showSection('reorder',this)">🔀 Reorder</div>
+  <div class="nav-tab" data-section="matching" onclick="showSection('matching',this)">🔗 Matching</div>
+  <div class="nav-tab" data-section="story" onclick="showSection('story',this)">📖 Story</div>
+  <div class="nav-tab" data-section="truefalse" onclick="showSection('truefalse',this)">✅ True/False</div>
+</div>
+
+<!-- ===================== LEARN ===================== -->
+<div id="learn" class="section active">
+  <div class="section-title">What are Adverbs of Frequency? 🤔</div>
+  <div class="section-subtitle">They tell us <strong>HOW OFTEN</strong> something happens!</div>
+
+  <div class="freq-bar-container">
+    <div class="freq-bar-title">📊 Frequency Scale — from 0% to 100%</div>
+    <div class="freq-item" onclick="highlightCard('always')">
+      <div class="freq-label" style="color:#2563EB">✨ Always</div>
+      <div class="freq-track"><div class="freq-fill" id="bar-always" style="background:linear-gradient(90deg,#3B82F6,#6366F1)">100%</div></div>
+      <div class="freq-pct">100%</div>
+    </div>
+    <div class="freq-item" onclick="highlightCard('usually')">
+      <div class="freq-label" style="color:#7C3AED">🔵 Usually</div>
+      <div class="freq-track"><div class="freq-fill" id="bar-usually" style="background:linear-gradient(90deg,#8B5CF6,#7C3AED)">80%</div></div>
+      <div class="freq-pct">80%</div>
+    </div>
+    <div class="freq-item" onclick="highlightCard('often')">
+      <div class="freq-label" style="color:#D97706">🟡 Often</div>
+      <div class="freq-track"><div class="freq-fill" id="bar-often" style="background:linear-gradient(90deg,#F59E0B,#D97706)">60%</div></div>
+      <div class="freq-pct">60%</div>
+    </div>
+    <div class="freq-item" onclick="highlightCard('sometimes')">
+      <div class="freq-label" style="color:#059669">🟢 Sometimes</div>
+      <div class="freq-track"><div class="freq-fill" id="bar-sometimes" style="background:linear-gradient(90deg,#10B981,#059669)">40%</div></div>
+      <div class="freq-pct">40%</div>
+    </div>
+    <div class="freq-item" onclick="highlightCard('rarely')">
+      <div class="freq-label" style="color:#BE123C">🔴 Rarely</div>
+      <div class="freq-track"><div class="freq-fill" id="bar-rarely" style="background:linear-gradient(90deg,#EF4444,#BE123C)">15%</div></div>
+      <div class="freq-pct">15%</div>
+    </div>
+    <div class="freq-item" onclick="highlightCard('never')">
+      <div class="freq-label" style="color:#374151">⚫ Never</div>
+      <div class="freq-track"><div class="freq-fill" id="bar-never" style="background:linear-gradient(90deg,#6B7280,#374151); min-width:30px;">0%</div></div>
+      <div class="freq-pct">0%</div>
+    </div>
+    <p style="font-size:.82rem;color:var(--text-light);margin-top:8px;">💡 Click on any row to see its card below!</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="adv-card c-always" id="card-always" data-emoji="✨">
+      <div class="tag">100%</div>
+      <h3>Always</h3>
+      <div class="pct">Every single time, no exceptions!</div>
+      <div class="examples">
+        🌅 I <em>always</em> wake up at 7 AM.<br>
+        🦷 She <em>always</em> brushes her teeth.<br>
+        ☀️ The sun <em>always</em> rises in the east.
+      </div>
+    </div>
+    <div class="adv-card c-usually" id="card-usually" data-emoji="🔵">
+      <div class="tag">~80%</div>
+      <h3>Usually / Normally</h3>
+      <div class="pct">Most of the time</div>
+      <div class="examples">
+        🍳 We <em>usually</em> have breakfast together.<br>
+        🚌 He <em>usually</em> takes the bus.<br>
+        📱 She <em>normally</em> texts back quickly.
+      </div>
+    </div>
+    <div class="adv-card c-often" id="card-often" data-emoji="🟡">
+      <div class="tag">~60%</div>
+      <h3>Often / Frequently</h3>
+      <div class="pct">More than half the time</div>
+      <div class="examples">
+        🎮 They <em>often</em> play video games.<br>
+        ☕ He <em>frequently</em> drinks coffee.<br>
+        🌮 We <em>often</em> eat tacos on Friday.
+      </div>
+    </div>
+    <div class="adv-card c-sometimes" id="card-sometimes" data-emoji="🟢">
+      <div class="tag">~40%</div>
+      <h3>Sometimes / Occasionally</h3>
+      <div class="pct">About half the time</div>
+      <div class="examples">
+        🎬 I <em>sometimes</em> watch movies.<br>
+        🌧️ It <em>occasionally</em> rains here.<br>
+        🍕 We <em>sometimes</em> order pizza.
+      </div>
+    </div>
+    <div class="adv-card c-rarely" id="card-rarely" data-emoji="🔴">
+      <div class="tag">~15%</div>
+      <h3>Rarely / Seldom / Hardly ever</h3>
+      <div class="pct">Not very often at all</div>
+      <div class="examples">
+        🥦 She <em>rarely</em> eats broccoli.<br>
+        🎻 He <em>seldom</em> plays violin now.<br>
+        ✈️ I <em>hardly ever</em> travel abroad.
+      </div>
+    </div>
+    <div class="adv-card c-never" id="card-never" data-emoji="⚫">
+      <div class="tag">0%</div>
+      <h3>Never</h3>
+      <div class="pct">Not even once!</div>
+      <div class="examples">
+        🐟 I <em>never</em> eat fish.<br>
+        😴 She <em>never</em> sleeps late.<br>
+        ❄️ It <em>never</em> snows in the desert.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EXAMPLES ===================== -->
+<div id="examples" class="section">
+  <div class="section-title">Real-Life Examples 🌍</div>
+  <div class="section-subtitle">See adverbs of frequency in everyday sentences!</div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;" id="filterBtns">
+    <button class="btn btn-primary" onclick="filterExamples('all',this)">All</button>
+    <button class="btn btn-outline" onclick="filterExamples('school',this)">🏫 School</button>
+    <button class="btn btn-outline" onclick="filterExamples('home',this)">🏠 Home</button>
+    <button class="btn btn-outline" onclick="filterExamples('sports',this)">⚽ Sports</button>
+    <button class="btn btn-outline" onclick="filterExamples('food',this)">🍽️ Food</button>
+  </div>
+
+  <div id="examplesContainer"></div>
+</div>
+
+<!-- ===================== RULES ===================== -->
+<div id="rules" class="section">
+  <div class="section-title">Grammar Rules 📐</div>
+  <div class="section-subtitle">Where do we put adverbs of frequency in a sentence?</div>
+
+  <div class="rule-box">
+    <h3>📌 Rule 1: Before the main verb</h3>
+    <div class="rule-sentence">
+      <div class="word-box wb-subject">Subject</div>
+      <span style="font-size:1.2rem;">+</span>
+      <div class="word-box wb-adverb">Adverb</div>
+      <span style="font-size:1.2rem;">+</span>
+      <div class="word-box wb-verb">Main Verb</div>
+      <span style="font-size:1.2rem;">+</span>
+      <div class="word-box wb-rest">Rest</div>
+    </div>
+    <div class="example-box">She <strong>always</strong> drinks coffee in the morning.</div>
+    <div class="example-box">They <strong>sometimes</strong> play chess after school.</div>
+    <div class="example-box">He <strong>never</strong> eats meat.</div>
+    <div class="rule-note">The adverb goes BEFORE regular verbs like eat, go, play, drink, etc.</div>
+  </div>
+
+  <div class="rule-box">
+    <h3>📌 Rule 2: After the verb "to be"</h3>
+    <div class="rule-sentence">
+      <div class="word-box wb-subject">Subject</div>
+      <span style="font-size:1.2rem;">+</span>
+      <div class="word-box wb-be">BE (am/is/are)</div>
+      <span style="font-size:1.2rem;">+</span>
+      <div class="word-box wb-adverb">Adverb</div>
+      <span style="font-size:1.2rem;">+</span>
+      <div class="word-box wb-rest">Rest</div>
+    </div>
+    <div class="example-box">I <strong>am always</strong> happy on Fridays.</div>
+    <div class="example-box">She <strong>is usually</strong> tired after school.</div>
+    <div class="example-box">They <strong>are never</strong> late for class.</div>
+    <div class="rule-note">When the verb is am/is/are/was/were, the adverb comes AFTER it!</div>
+  </div>
+
+  <div class="rule-box">
+    <h3>📌 Rule 3: "Sometimes" is flexible!</h3>
+    <div class="example-box"><strong>Sometimes</strong> I eat breakfast. (beginning)</div>
+    <div class="example-box">I <strong>sometimes</strong> eat breakfast. (middle)</div>
+    <div class="example-box">I eat breakfast <strong>sometimes</strong>. (end)</div>
+    <div class="rule-note">Sometimes can go at the beginning, middle, or end of a sentence.</div>
+  </div>
+
+  <div class="tips-box">
+    <h4>🌟 Common Mistakes to Avoid!</h4>
+    <div class="tip-item">✅ Correct: <em>She always <strong>eats</strong> breakfast.</em> ❌ Wrong: <em>She eats always breakfast.</em></div>
+    <div class="tip-item">✅ Correct: <em>He is <strong>never</strong> late.</em> ❌ Wrong: <em>He never is late.</em></div>
+    <div class="tip-item">✅ Correct: <em>I <strong>rarely</strong> watch TV.</em> ❌ Wrong: <em>I watch rarely TV.</em></div>
+  </div>
+
+  <!-- Interactive position checker -->
+  <div class="builder-area" style="margin-top:28px;">
+    <div style="font-weight:800;font-size:1rem;margin-bottom:16px;">🧩 Build a Sentence! Click words in order:</div>
+    <div class="word-bank" id="wordBank">
+      <div class="bank-word" onclick="placeWord(this,'She')">She</div>
+      <div class="bank-word" onclick="placeWord(this,'usually')">usually</div>
+      <div class="bank-word" onclick="placeWord(this,'goes')">goes</div>
+      <div class="bank-word" onclick="placeWord(this,'to bed')">to bed</div>
+      <div class="bank-word" onclick="placeWord(this,'at 10 PM')">at 10 PM</div>
+    </div>
+    <div class="drop-zone" id="dropZone">
+      <span style="color:#9CA3AF;font-size:.9rem;" id="dropHint">Click words above to build your sentence...</span>
+    </div>
+    <div class="builder-actions">
+      <button class="btn btn-green" onclick="checkSentence()">✅ Check Sentence</button>
+      <button class="btn btn-outline" onclick="resetBuilder()">🔄 Reset</button>
+    </div>
+    <div class="feedback" id="builderFeedback"></div>
+  </div>
+</div>
+
+<!-- ===================== QUIZ ===================== -->
+<div id="quiz" class="section">
+  <div class="section-title">Quiz Time! 🎯</div>
+  <div class="section-subtitle">Choose the correct adverb of frequency for each sentence!</div>
+
+  <div class="score-display">
+    <div>
+      <div class="score-num" id="quizScore">0</div>
+      <div class="score-label">Score</div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-size:.85rem;font-weight:700;margin-bottom:6px;color:var(--text-light)">Progress: <span id="quizProgress">0</span>/10</div>
+      <div class="progress-bar"><div class="progress-fill" id="quizProgressBar" style="width:0%"></div></div>
+    </div>
+    <button class="btn btn-outline" onclick="restartQuiz()">🔄 Restart</button>
+  </div>
+
+  <div id="quizContainer"></div>
+</div>
+
+<!-- ===================== FILL BLANKS ===================== -->
+<div id="fillblanks" class="section">
+  <div class="section-title">Fill in the Blanks ✏️</div>
+  <div class="section-subtitle">Type the correct adverb of frequency in each blank!</div>
+
+  <div style="background:#EEF2FF;border-radius:14px;padding:16px 20px;margin-bottom:24px;font-size:.9rem;font-weight:700;color:var(--blue-dark);">
+    💡 Word bank: <strong>always • usually • often • sometimes • rarely • never</strong>
+  </div>
+
+  <div id="fillContainer"></div>
+
+  <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;">
+    <button class="btn btn-primary" onclick="checkFill()">✅ Check All Answers</button>
+    <button class="btn btn-outline" onclick="resetFill()">🔄 Try Again</button>
+  </div>
+  <div class="feedback" id="fillFeedback"></div>
+</div>
+
+<!-- ===================== REORDER ===================== -->
+<div id="reorder" class="section">
+  <div class="section-title">Reorder the Sentence 🔀</div>
+  <div class="section-subtitle">Drag and drop words to make a correct sentence!</div>
+
+  <div id="reorderContainer"></div>
+  <div class="feedback" id="reorderFeedback"></div>
+</div>
+
+<!-- ===================== MATCHING ===================== -->
+<div id="matching" class="section">
+  <div class="section-title">Matching Game 🔗</div>
+  <div class="section-subtitle">Match each adverb with its meaning! Click one from each column.</div>
+
+  <div class="score-display" style="margin-bottom:20px;">
+    <div>
+      <div class="score-num" id="matchScore">0</div>
+      <div class="score-label">Matched</div>
+    </div>
+    <div style="flex:1;font-weight:700;color:var(--text-light);font-size:.9rem;">Match all 6 pairs!</div>
+    <button class="btn btn-outline" onclick="resetMatch()">🔄 Reset</button>
+  </div>
+
+  <div class="match-grid">
+    <div class="match-col" id="matchLeft"></div>
+    <div class="match-col" id="matchRight"></div>
+  </div>
+  <div class="feedback" id="matchFeedback"></div>
+</div>
+
+<!-- ===================== STORY ===================== -->
+<div id="story" class="section">
+  <div class="section-title">Reading Story 📖</div>
+  <div class="section-subtitle">Read this story and find all the adverbs of frequency. Click on them!</div>
+
+  <div class="story-box" id="storyBox"></div>
+
+  <div style="background:#EEF2FF;border-radius:14px;padding:16px 20px;margin-bottom:16px;">
+    <div style="font-weight:800;margin-bottom:8px;color:var(--blue-dark);">📌 Adverbs you found: <span id="foundCount">0</span>/<span id="totalAdverbs">0</span></div>
+    <div id="foundList" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+  </div>
+
+  <button class="btn btn-outline" onclick="resetStory()">🔄 Reset</button>
+</div>
+
+<!-- ===================== TRUE/FALSE ===================== -->
+<div id="truefalse" class="section">
+  <div class="section-title">True or False? ✅</div>
+  <div class="section-subtitle">Is the sentence correct? Decide if it's TRUE or FALSE!</div>
+
+  <div class="score-display" style="margin-bottom:20px;">
+    <div>
+      <div class="score-num" id="tfScore">0</div>
+      <div class="score-label">Correct</div>
+    </div>
+    <div style="flex:1;font-weight:700;color:var(--text-light);font-size:.9rem;">Answer all statements!</div>
+    <button class="btn btn-outline" onclick="resetTF()">🔄 Reset</button>
+  </div>
+
+  <div id="tfContainer"></div>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const examplesData = [
+  { cat:'school', adverb:'always', sentence:'The teacher always starts class on time.', emoji:'🏫' },
+  { cat:'home', adverb:'usually', sentence:'My family usually eats dinner together.', emoji:'🏠' },
+  { cat:'sports', adverb:'often', sentence:'We often practice soccer on weekends.', emoji:'⚽' },
+  { cat:'food', adverb:'sometimes', sentence:'I sometimes eat ice cream after school.', emoji:'🍦' },
+  { cat:'school', adverb:'rarely', sentence:'She rarely forgets her homework.', emoji:'📚' },
+  { cat:'home', adverb:'never', sentence:'He never makes his bed in the morning.', emoji:'🛏️' },
+  { cat:'sports', adverb:'always', sentence:'They always wear helmets when cycling.', emoji:'🚴' },
+  { cat:'food', adverb:'often', sentence:'We often have pizza on Fridays.', emoji:'🍕' },
+  { cat:'school', adverb:'sometimes', sentence:'Students sometimes ask great questions!', emoji:'❓' },
+  { cat:'home', adverb:'rarely', sentence:'Mom rarely watches TV on weekdays.', emoji:'📺' },
+  { cat:'sports', adverb:'never', sentence:'He never gives up during a game.', emoji:'💪' },
+  { cat:'food', adverb:'usually', sentence:'She usually drinks orange juice for breakfast.', emoji:'🍊' },
+];
+
+const quizData = [
+  { sentence:'She __ goes to school by bus.', blank:'goes', answer:'usually', options:['never','usually','always','sometimes'], hint:'Most days she takes the bus.' },
+  { sentence:'He __ eats vegetables — he loves them!', blank:'eats', answer:'always', options:['rarely','never','always','sometimes'], hint:'He eats them every single day.' },
+  { sentence:'I __ swim in winter. It\'s too cold!', blank:'swim', answer:'never', options:['always','often','never','usually'], hint:'0% of the time.' },
+  { sentence:'We __ eat out — maybe once a month.', blank:'eat', answer:'rarely', options:['rarely','always','usually','often'], hint:'Not very often at all.' },
+  { sentence:'The sun __ rises in the east.', blank:'rises', answer:'always', options:['sometimes','never','rarely','always'], hint:'Without exception, every day!' },
+  { sentence:'I __ wake up late on weekends.', blank:'wake', answer:'sometimes', options:['never','always','sometimes','rarely'], hint:'About half the time.' },
+  { sentence:'She is __ happy when she dances.', blank:'is __ happy', answer:'always', options:['sometimes','never','always','rarely'], hint:'Dancing makes her happy every time.' },
+  { sentence:'They __ play basketball after school.', blank:'play', answer:'often', options:['never','rarely','often','always'], hint:'More than half the time.' },
+  { sentence:'He __ reads before sleeping — it\'s his routine.', blank:'reads', answer:'usually', options:['sometimes','usually','rarely','never'], hint:'Almost every night.' },
+  { sentence:'It __ snows in the Sahara desert.', blank:'snows', answer:'rarely', options:['always','usually','rarely','often'], hint:'Almost never but not 0%.' },
+];
+
+const fillData = [
+  { before:'I', after:'brush my teeth twice a day.', answer:'always', hint:'100% — every single day!' },
+  { before:'She', after:'eats breakfast — she\'s not a morning person.', answer:'rarely', hint:'Very seldom.' },
+  { before:'We', after:'watch movies on Friday nights — it\'s our tradition!', answer:'usually', hint:'Almost every Friday.' },
+  { before:'He', after:'drinks coffee in the afternoon — only in the morning.', answer:'never', hint:'0% of the time.' },
+  { before:'My dog', after:'barks at strangers — but not always.', answer:'sometimes', hint:'About half the time.' },
+  { before:'The library', after:'opens at 8 AM — check the schedule!', answer:'often', hint:'More than half the time.' },
+  { before:'Kids', after:'enjoy playing outside.', answer:'often', hint:'They love it most of the time.' },
+  { before:'I', after:'forget important things — I write everything down.', answer:'rarely', hint:'Hardly ever.' },
+];
+
+const reorderData = [
+  { words:['She','always','studies','hard'], correct:'She always studies hard', hint:'Adverb before main verb!' },
+  { words:['is','He','usually','tired'], correct:'He is usually tired', hint:'Adverb after "is"!' },
+  { words:['They','never','are','late'], correct:'They are never late', hint:'Adverb after "are"!' },
+  { words:['I','breakfast','sometimes','skip'], correct:'I sometimes skip breakfast', hint:'Adverb before main verb!' },
+  { words:['often','We','play','chess'], correct:'We often play chess', hint:'Adverb before main verb!' },
+  { words:['rarely','She','TV','watches'], correct:'She rarely watches TV', hint:'Adverb before main verb!' },
+];
+
+const matchData = [
+  { left:'Always', right:'100% of the time' },
+  { left:'Usually', right:'Most of the time (80%)' },
+  { left:'Often', right:'More than half the time' },
+  { left:'Sometimes', right:'About half the time' },
+  { left:'Rarely', right:'Not very often (15%)' },
+  { left:'Never', right:'Zero times — not at all!' },
+];
+
+const storyText = `My name is Alex and I have a very busy life! I <span class="story-highlight" data-adverb="always">always</span> wake up at 6:30 AM because school starts early. I <span class="story-highlight" data-adverb="usually">usually</span> eat cereal for breakfast, but <span class="story-highlight" data-adverb="sometimes">sometimes</span> my mom makes pancakes — those are the best days! I <span class="story-highlight" data-adverb="never">never</span> skip breakfast because it gives me energy.
+
+At school, I <span class="story-highlight" data-adverb="often">often</span> sit next to my best friend, Maria. We <span class="story-highlight" data-adverb="always">always</span> share our lunch snacks. Our teacher is very strict — she <span class="story-highlight" data-adverb="never">never</span> allows phones in class! I <span class="story-highlight" data-adverb="rarely">rarely</span> get bad grades because I study hard.
+
+After school, I <span class="story-highlight" data-adverb="usually">usually</span> go to soccer practice. I <span class="story-highlight" data-adverb="sometimes">sometimes</span> stay late to practice extra. At night, I <span class="story-highlight" data-adverb="always">always</span> do my homework before watching TV. I <span class="story-highlight" data-adverb="rarely">rarely</span> stay up after 10 PM. Life is good!`;
+
+const tfData = [
+  { sentence:'She always is happy. ✓ or ✗?', statement:'She always is happy.', correct:false, explanation:'❌ Wrong! With "is", the adverb comes AFTER: "She IS always happy."' },
+  { sentence:'He usually eats rice for lunch.', statement:'He usually eats rice for lunch.', correct:true, explanation:'✅ Correct! Adverb before main verb "eats".' },
+  { sentence:'They are never late for school.', statement:'They are never late for school.', correct:true, explanation:'✅ Correct! Adverb after "are".' },
+  { sentence:'I go never to bed after midnight.', statement:'I go never to bed after midnight.', correct:false, explanation:'❌ Wrong! Should be: "I never go to bed after midnight."' },
+  { sentence:'Sometimes she walks to school.', statement:'Sometimes she walks to school.', correct:true, explanation:'✅ Correct! "Sometimes" can go at the beginning of a sentence.' },
+  { sentence:'We play often basketball on Sundays.', statement:'We play often basketball on Sundays.', correct:false, explanation:'❌ Wrong! Should be: "We often play basketball on Sundays."' },
+  { sentence:'He is rarely tired in the morning.', statement:'He is rarely tired in the morning.', correct:true, explanation:'✅ Correct! Adverb after "is".' },
+  { sentence:'My cat always sleeps on the sofa.', statement:'My cat always sleeps on the sofa.', correct:true, explanation:'✅ Correct! Adverb before main verb "sleeps".' },
+];
+
+// ============================================================
+// SECTION NAVIGATION
+// ============================================================
+function showSection(id, tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  if(id === 'learn') animateBars();
+  if(id === 'examples') renderExamples('all');
+  if(id === 'quiz') renderQuiz();
+  if(id === 'fillblanks') renderFill();
+  if(id === 'reorder') renderReorder();
+  if(id === 'matching') renderMatch();
+  if(id === 'story') renderStory();
+  if(id === 'truefalse') renderTF();
+}
+
+// ============================================================
+// LEARN — BARS
+// ============================================================
+const barData = {
+  'always': 100, 'usually': 80, 'often': 60,
+  'sometimes': 40, 'rarely': 15, 'never': 3
+};
+
+function animateBars() {
+  setTimeout(() => {
+    Object.entries(barData).forEach(([key, val]) => {
+      const el = document.getElementById('bar-' + key);
+      if(el) el.style.width = val + '%';
+    });
+  }, 200);
+}
+animateBars();
+
+function highlightCard(id) {
+  document.querySelectorAll('.adv-card').forEach(c => {
+    c.style.transform = '';
+    c.style.boxShadow = '';
+  });
+  const card = document.getElementById('card-' + id);
+  if(card) {
+    card.style.transform = 'scale(1.04) translateY(-6px)';
+    card.style.boxShadow = '0 12px 40px rgba(59,130,246,.25)';
+    card.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+}
+
+// ============================================================
+// EXAMPLES
+// ============================================================
+function renderExamples(filter) {
+  const container = document.getElementById('examplesContainer');
+  const filtered = filter === 'all' ? examplesData : examplesData.filter(e => e.cat === filter);
+  container.innerHTML = filtered.map(e => `
+    <div style="background:#fff;border-radius:16px;padding:18px 22px;border:2px solid #EEF2FF;margin-bottom:12px;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;animation:fadeUp .3s ease;">
+      <span style="font-size:2rem;">${e.emoji}</span>
+      <div>
+        <div style="font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-light);margin-bottom:4px;">${e.cat}</div>
+        <div style="font-size:1rem;font-weight:600;">${e.sentence.replace(e.adverb, `<span style="background:#EDE9FE;color:var(--purple);font-weight:800;padding:2px 8px;border-radius:6px;">${e.adverb}</span>`)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterExamples(cat, btn) {
+  document.querySelectorAll('#filterBtns .btn').forEach(b => {
+    b.className = 'btn btn-outline';
+  });
+  btn.className = 'btn btn-primary';
+  renderExamples(cat);
+}
+
+// ============================================================
+// BUILDER
+// ============================================================
+let placedWords = [];
+function placeWord(el, word) {
+  el.classList.add('used');
+  placedWords.push(word);
+  const zone = document.getElementById('dropZone');
+  const hint = document.getElementById('dropHint');
+  if(hint) hint.remove();
+  zone.classList.add('has-words');
+  const span = document.createElement('div');
+  span.className = 'placed-word';
+  span.textContent = word;
+  span.onclick = () => removeWord(span, word, el);
+  zone.appendChild(span);
+}
+
+function removeWord(span, word, originalBtn) {
+  span.remove();
+  originalBtn.classList.remove('used');
+  placedWords = placedWords.filter(w => w !== word);
+  if(placedWords.length === 0) {
+    const zone = document.getElementById('dropZone');
+    zone.classList.remove('has-words');
+    zone.innerHTML = '<span style="color:#9CA3AF;font-size:.9rem;" id="dropHint">Click words above to build your sentence...</span>';
+  }
+}
+
+function checkSentence() {
+  const sentence = placedWords.join(' ');
+  const fb = document.getElementById('builderFeedback');
+  if(sentence === 'She usually goes to bed at 10 PM') {
+    fb.className = 'feedback correct';
+    fb.textContent = '🎉 Perfect! "She usually goes to bed at 10 PM" — adverb before the main verb!';
+    confetti();
+  } else {
+    fb.className = 'feedback wrong';
+    fb.textContent = '🤔 Not quite! Remember: Subject + Adverb + Verb. Try again!';
+  }
+}
+
+function resetBuilder() {
+  placedWords = [];
+  document.querySelectorAll('.bank-word').forEach(b => b.classList.remove('used'));
+  const zone = document.getElementById('dropZone');
+  zone.className = 'drop-zone';
+  zone.innerHTML = '<span style="color:#9CA3AF;font-size:.9rem;" id="dropHint">Click words above to build your sentence...</span>';
+  const fb = document.getElementById('builderFeedback');
+  fb.className = 'feedback';
+  fb.textContent = '';
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+let quizState = { current:0, score:0, answered:[] };
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  quizData.forEach((q, i) => {
+    const answered = quizState.answered[i];
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div style="font-size:.8rem;font-weight:800;color:var(--text-light);margin-bottom:8px;">Question ${i+1} of ${quizData.length}</div>
+      <div class="quiz-question">${q.sentence.replace('__', '<span class="blank">___</span>')}</div>
+      <div style="font-size:.85rem;color:var(--text-light);margin-bottom:12px;font-style:italic;">💡 ${q.hint}</div>
+      <div class="options-grid">
+        ${q.options.map(opt => `
+          <button class="option-btn ${answered ? (opt===q.answer?'correct':(opt===answered&&opt!==q.answer?'wrong':'')) : ''}"
+            ${answered ? 'disabled' : ''}
+            onclick="answerQuiz(${i},'${opt}',this)">
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+      ${answered ? `<div class="feedback ${answered===q.answer?'correct':'wrong'}">${answered===q.answer?'🎉 Correct!':'❌ The answer is: <strong>'+q.answer+'</strong>'}</div>` : ''}
+    `;
+    container.appendChild(div);
+  });
+  document.getElementById('quizScore').textContent = quizState.score;
+  document.getElementById('quizProgress').textContent = quizState.answered.filter(Boolean).length;
+  document.getElementById('quizProgressBar').style.width = (quizState.answered.filter(Boolean).length / quizData.length * 100) + '%';
+}
+
+function answerQuiz(i, choice, btn) {
+  if(quizState.answered[i]) return;
+  quizState.answered[i] = choice;
+  if(choice === quizData[i].answer) {
+    quizState.score++;
+    confetti();
+  }
+  renderQuiz();
+  if(quizState.answered.filter(Boolean).length === quizData.length) {
+    setTimeout(() => {
+      confetti();
+      alert(`🏆 Quiz Complete! You scored ${quizState.score}/${quizData.length}! ${quizState.score===quizData.length?'PERFECT!':quizState.score>=7?'Great job!':'Keep practicing!'}`);
+    }, 500);
+  }
+}
+
+function restartQuiz() {
+  quizState = { current:0, score:0, answered:[] };
+  renderQuiz();
+}
+
+// ============================================================
+// FILL BLANKS
+// ============================================================
+function renderFill() {
+  const container = document.getElementById('fillContainer');
+  container.innerHTML = fillData.map((f, i) => `
+    <div class="fill-item" id="fill-${i}">
+      <span style="background:var(--blue);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;flex-shrink:0;">${i+1}</span>
+      <span>${f.before}</span>
+      <input class="fill-input" id="fill-input-${i}" type="text" placeholder="?" />
+      <span>${f.after}</span>
+      <span style="font-size:.8rem;color:var(--text-light);font-style:italic;">💡 ${f.hint}</span>
+    </div>
+  `).join('');
+  document.getElementById('fillFeedback').className = 'feedback';
+}
+
+function checkFill() {
+  let correct = 0;
+  fillData.forEach((f, i) => {
+    const input = document.getElementById('fill-input-' + i);
+    const val = input.value.trim().toLowerCase();
+    if(val === f.answer) {
+      input.className = 'fill-input correct-input';
+      correct++;
+    } else {
+      input.className = 'fill-input wrong-input';
+      if(!val) input.value = f.answer;
+    }
+  });
+  const fb = document.getElementById('fillFeedback');
+  if(correct === fillData.length) {
+    fb.className = 'feedback correct';
+    fb.textContent = `🎉 Perfect! All ${fillData.length} answers correct!`;
+    confetti();
+  } else {
+    fb.className = 'feedback wrong';
+    fb.textContent = `You got ${correct}/${fillData.length} correct. Wrong answers are shown in red with the correct answer.`;
+  }
+}
+
+function resetFill() {
+  renderFill();
+  document.getElementById('fillFeedback').className = 'feedback';
+  document.getElementById('fillFeedback').textContent = '';
+}
+
+// ============================================================
+// REORDER
+// ============================================================
+let reorderStates = [];
+
+function renderReorder() {
+  const container = document.getElementById('reorderContainer');
+  reorderStates = reorderData.map(r => [...r.words].sort(() => Math.random() - 0.5));
+  container.innerHTML = reorderData.map((r, i) => `
+    <div style="background:#fff;border-radius:16px;padding:20px;border:2px solid #EEF2FF;margin-bottom:16px;box-shadow:var(--shadow);">
+      <div style="font-size:.85rem;font-weight:700;color:var(--text-light);margin-bottom:10px;">Sentence ${i+1} 💡 ${r.hint}</div>
+      <div class="reorder-container" id="reorder-${i}">
+        ${reorderStates[i].map(w => `<div class="reorder-word" draggable="true" data-word="${w}">${w}</div>`).join('')}
+      </div>
+      <div style="display:flex;gap:10px;margin-top:10px;">
+        <button class="btn btn-green" style="font-size:.85rem;padding:8px 18px;" onclick="checkReorder(${i},'${r.correct}')">✅ Check</button>
+        <button class="btn btn-outline" style="font-size:.85rem;padding:8px 18px;" onclick="shuffleReorder(${i})">🔀 Shuffle</button>
+      </div>
+      <div class="feedback" id="reorder-fb-${i}"></div>
+    </div>
+  `).join('');
+
+  // Setup drag
+  document.querySelectorAll('.reorder-word').forEach(setupDrag);
+}
+
+function setupDrag(el) {
+  el.addEventListener('dragstart', e => {
+    e.dataTransfer.setData('text', el.dataset.word);
+    el.classList.add('dragging');
+    window._dragEl = el;
+  });
+  el.addEventListener('dragend', () => el.classList.remove('dragging'));
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag-over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+  el.addEventListener('drop', e => {
+    e.preventDefault();
+    el.classList.remove('drag-over');
+    const dragEl = window._dragEl;
+    if(dragEl && dragEl !== el) {
+      const parent = el.parentNode;
+      const allChildren = [...parent.children];
+      const dragIdx = allChildren.indexOf(dragEl);
+      const dropIdx = allChildren.indexOf(el);
+      if(dragIdx < dropIdx) parent.insertBefore(dragEl, el.nextSibling);
+      else parent.insertBefore(dragEl, el);
+    }
+  });
+}
+
+function checkReorder(i, correct) {
+  const container = document.getElementById('reorder-' + i);
+  const words = [...container.querySelectorAll('.reorder-word')].map(w => w.textContent).join(' ');
+  const fb = document.getElementById('reorder-fb-' + i);
+  if(words === correct) {
+    fb.className = 'feedback correct';
+    fb.textContent = '🎉 Correct! Great job!';
+    confetti();
+  } else {
+    fb.className = 'feedback wrong';
+    fb.textContent = `❌ Not quite! Correct: "${correct}"`;
+  }
+}
+
+function shuffleReorder(i) {
+  const container = document.getElementById('reorder-' + i);
+  const words = [...container.querySelectorAll('.reorder-word')];
+  const shuffled = words.sort(() => Math.random() - 0.5);
+  container.innerHTML = '';
+  shuffled.forEach(w => { container.appendChild(w); });
+  document.querySelectorAll('.reorder-word').forEach(setupDrag);
+  document.getElementById('reorder-fb-' + i).className = 'feedback';
+}
+
+// ============================================================
+// MATCHING
+// ============================================================
+let matchState = { selected:null, matched:0 };
+
+function renderMatch() {
+  const shuffledRight = [...matchData].sort(() => Math.random() - 0.5);
+  const leftCol = document.getElementById('matchLeft');
+  const rightCol = document.getElementById('matchRight');
+  leftCol.innerHTML = matchData.map((m, i) => `
+    <div class="match-item match-left" id="ml-${i}" onclick="selectMatch('left',${i},'${m.left}')">${m.left}</div>
+  `).join('');
+  rightCol.innerHTML = shuffledRight.map((m, i) => `
+    <div class="match-item match-right" id="mr-${i}" data-answer="${m.left}" onclick="selectMatch('right',${i},'${m.left}')">${m.right}</div>
+  `).join('');
+  matchState = { selected:null, matched:0 };
+  document.getElementById('matchScore').textContent = 0;
+  document.getElementById('matchFeedback').className = 'feedback';
+}
+
+function selectMatch(side, i, value) {
+  if(!matchState.selected) {
+    matchState.selected = { side, i, value };
+    document.getElementById((side==='left'?'ml':'mr') + '-' + i).classList.add('selected');
+  } else {
+    const prev = matchState.selected;
+    if(prev.side === side) {
+      document.getElementById((prev.side==='left'?'ml':'mr') + '-' + prev.i).classList.remove('selected');
+      matchState.selected = { side, i, value };
+      document.getElementById((side==='left'?'ml':'mr') + '-' + i).classList.add('selected');
+      return;
+    }
+    const leftVal = side==='left' ? value : prev.value;
+    const rightEl = side==='right' ? document.getElementById('mr-'+i) : document.getElementById('mr-'+prev.i);
+    const leftEl = side==='left' ? document.getElementById('ml-'+i) : document.getElementById('ml-'+prev.i);
+    if(rightEl.dataset.answer === leftVal) {
+      rightEl.classList.remove('selected'); rightEl.classList.add('matched');
+      leftEl.classList.remove('selected'); leftEl.classList.add('matched');
+      matchState.matched++;
+      document.getElementById('matchScore').textContent = matchState.matched;
+      if(matchState.matched === matchData.length) {
+        const fb = document.getElementById('matchFeedback');
+        fb.className = 'feedback correct';
+        fb.textContent = '🎉 Amazing! You matched all pairs correctly!';
+        confetti();
+      }
+    } else {
+      rightEl.classList.add('wrong-match'); leftEl.classList.add('wrong-match');
+      setTimeout(() => {
+        rightEl.classList.remove('wrong-match','selected');
+        leftEl.classList.remove('wrong-match','selected');
+      }, 700);
+    }
+    matchState.selected = null;
+  }
+}
+
+function resetMatch() { renderMatch(); }
+
+// ============================================================
+// STORY
+// ============================================================
+let foundAdverbs = new Set();
+const totalInStory = (storyText.match(/data-adverb/g)||[]).length;
+
+function renderStory() {
+  document.getElementById('storyBox').innerHTML = '<p style="margin-bottom:16px;">' + storyText.split('\n\n').join('</p><p style="margin-bottom:16px;">') + '</p>';
+  document.getElementById('totalAdverbs').textContent = totalInStory;
+  document.getElementById('foundCount').textContent = 0;
+  document.getElementById('foundList').innerHTML = '';
+  foundAdverbs = new Set();
+
+  document.querySelectorAll('.story-highlight').forEach(el => {
+    el.addEventListener('click', function() {
+      const adverb = this.dataset.adverb;
+      if(!foundAdverbs.has(this)) {
+        foundAdverbs.add(this);
+        this.style.background = '#A7F3D0';
+        this.style.color = '#065F46';
+        const unique = new Set([...foundAdverbs].map(e => e.dataset.adverb));
+        document.getElementById('foundCount').textContent = foundAdverbs.size;
+        if(!document.querySelector(`[data-found="${adverb}"]`)) {
+          const tag = document.createElement('span');
+          tag.setAttribute('data-found', adverb);
+          tag.style.cssText = 'background:#EDE9FE;color:var(--purple);padding:4px 12px;border-radius:20px;font-weight:800;font-size:.85rem;';
+          tag.textContent = adverb;
+          document.getElementById('foundList').appendChild(tag);
+        }
+        if(foundAdverbs.size === totalInStory) {
+          confetti();
+          alert('🎉 Amazing! You found all the adverbs of frequency!');
+        }
+      }
+    });
+  });
+}
+
+function resetStory() { renderStory(); }
+
+// ============================================================
+// TRUE / FALSE
+// ============================================================
+let tfScore = 0;
+
+function renderTF() {
+  tfScore = 0;
+  document.getElementById('tfScore').textContent = 0;
+  const container = document.getElementById('tfContainer');
+  container.innerHTML = tfData.map((t, i) => `
+    <div class="tf-card" id="tf-${i}">
+      <div class="tf-statement">${i+1}. "${t.statement}"</div>
+      <div class="tf-btns">
+        <button class="tf-btn tf-true" onclick="answerTF(${i},true,this)">✅ True</button>
+        <button class="tf-btn tf-false" onclick="answerTF(${i},false,this)">❌ False</button>
+      </div>
+      <div class="feedback" id="tf-fb-${i}"></div>
+    </div>
+  `).join('');
+}
+
+function answerTF(i, answer, btn) {
+  const card = document.getElementById('tf-' + i);
+  const btns = card.querySelectorAll('.tf-btn');
+  btns.forEach(b => b.classList.add('disabled'));
+  const correct = tfData[i].correct === answer;
+  btn.classList.add('highlight');
+  if(correct) {
+    tfScore++;
+    document.getElementById('tfScore').textContent = tfScore;
+    confetti();
+  }
+  const fb = document.getElementById('tf-fb-' + i);
+  fb.className = 'feedback ' + (correct ? 'correct' : 'wrong');
+  fb.textContent = tfData[i].explanation;
+}
+
+function resetTF() { renderTF(); }
+
+// ============================================================
+// CONFETTI
+// ============================================================
+function confetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#3B82F6','#8B5CF6','#EC4899','#10B981','#F59E0B','#EF4444'];
+  for(let i = 0; i < 30; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left:${Math.random()*100}%;
+      top:-10px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      animation-delay:${Math.random()*0.5}s;
+      animation-duration:${1.5+Math.random()}s;
+    `;
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 2500);
+  }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  animateBars();
+});
+</script>
+</body>
+</html>
